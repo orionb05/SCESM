@@ -5,5 +5,5 @@ idf_component_register(
         "sensors.c"
         "sensor_fusion.c"
     INCLUDE_DIRS "."
-    REQUIRES freertos i2cdev common stcc4 telemetry
+    REQUIRES freertos i2cdev common stcc4 telemetry ble_services
 )
