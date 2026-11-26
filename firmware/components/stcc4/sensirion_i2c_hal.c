@@ -146,12 +146,12 @@ void sensirion_i2c_hal_free(void) {
  * @returns 0 on success, error code otherwise
  */
 int8_t sensirion_i2c_hal_read(uint8_t address, uint8_t* data, uint16_t count) {
-    ESP_LOGI(TAG, "sensirion_i2c_hal_read: len: %d", count);
+    ESP_LOGV(TAG, "sensirion_i2c_hal_read: len: %d", count);
     dev.addr = address;
     I2C_DEV_TAKE_MUTEX(&dev);
     I2C_DEV_CHECK(&dev, i2c_dev_read(&dev, NULL, 0, data, count));
     I2C_DEV_GIVE_MUTEX(&dev);
-    ESP_LOGI(TAG, "READ OK");
+    ESP_LOGV(TAG, "READ OK");
     return (int8_t)ESP_OK;
 }
 
@@ -168,12 +168,12 @@ int8_t sensirion_i2c_hal_read(uint8_t address, uint8_t* data, uint16_t count) {
  */
 int8_t sensirion_i2c_hal_write(uint8_t address, const uint8_t* data,
                                uint16_t count) {
-    ESP_LOGI(TAG, "sensirion_i2c_hal_write: len: %d", count);
+    ESP_LOGV(TAG, "sensirion_i2c_hal_write: len: %d", count);
     dev.addr = address;
     I2C_DEV_TAKE_MUTEX(&dev);
     I2C_DEV_CHECK(&dev, i2c_dev_write(&dev, NULL, 0, data, count));
     I2C_DEV_GIVE_MUTEX(&dev);
-    ESP_LOGI(TAG, "WRITE OK");
+    ESP_LOGV(TAG, "WRITE OK");
     return (int8_t)ESP_OK;
 }
 
@@ -186,6 +186,6 @@ int8_t sensirion_i2c_hal_write(uint8_t address, const uint8_t* data,
  * @param useconds the sleep time in microseconds
  */
 void sensirion_i2c_hal_sleep_usec(uint32_t useconds) {
-    ESP_LOGI(TAG, "sensirion_i2c_hal_sleep: %d usec", useconds);
+    ESP_LOGV(TAG, "sensirion_i2c_hal_sleep: %d usec", useconds);
     SLEEP_MS(useconds / 1000);
 }
