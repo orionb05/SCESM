@@ -1,3 +1,8 @@
+/**
+ * @file sensors.h
+ * @brief Collector sensor task and reading interfaces.
+ */
+
 #ifndef SENSORS_H
 #define SENSORS_H
 

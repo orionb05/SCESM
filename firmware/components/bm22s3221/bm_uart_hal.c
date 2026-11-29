@@ -1,3 +1,8 @@
+/**
+ * @file bm_uart_hal.c
+ * @brief UART transport and frame handling for the BM22S3221 CO sensor.
+ */
+
 #include <esp_log.h>
 #include <driver/uart.h>
 #include <freertos/FreeRTOS.h>

@@ -1,3 +1,8 @@
+/**
+ * @file collector_ble.c
+ * @brief BLE peripheral service and telemetry notification handling.
+ */
+
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/queue.h"

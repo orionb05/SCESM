@@ -1,3 +1,8 @@
+/**
+ * @file hub_ble.c
+ * @brief BLE central scanning, connection, and telemetry handling.
+ */
+
 #include <inttypes.h>
 #include <string.h>
 

@@ -2,6 +2,10 @@
 
 This is the ESP-IDF project for a SCESM collector node.
 
+The collector initializes the sensors, places readings on FreeRTOS queues, and
+passes telemetry to the BLE service. The CO2 sensor uses I2C. The BM22S3221 CO
+sensor uses UART and requires a preheating period before normal readings.
+
 Initial bring-up:
 
 ```bash

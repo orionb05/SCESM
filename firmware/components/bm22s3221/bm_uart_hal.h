@@ -1,3 +1,8 @@
+/**
+ * @file bm_uart_hal.h
+ * @brief Public UART interface for the BM22S3221 CO sensor.
+ */
+
 #ifndef BM_UART_HAL_H
 #define BM_UART_HAL_H
 

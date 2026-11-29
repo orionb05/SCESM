@@ -1,3 +1,8 @@
+/**
+ * @file hub_ble.h
+ * @brief Public interface for the hub BLE client.
+ */
+
 #ifndef SCESM_HUB_BLE_H
 #define SCESM_HUB_BLE_H
 

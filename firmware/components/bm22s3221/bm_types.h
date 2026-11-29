@@ -1,3 +1,8 @@
+/**
+ * @file bm_types.h
+ * @brief BM22S3221 readings and status types shared with telemetry.
+ */
+
 #ifndef BM_TYPES_H
 #define BM_TYPES_H
 
