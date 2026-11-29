@@ -166,7 +166,7 @@ static int collector_ble_notify(const sensor_packet_t *packet)
         .co2_raw = packet->payload.co2.co2_concentration_raw,
         .temperature_raw = packet->payload.co2.temperature_raw,
         .relative_humidity_raw = packet->payload.co2.relative_humidity_raw,
-        .sensor_status = (uint16_t)packet->status,
+        .sensor_status = (uint16_t)packet->payload.co2.status,
     };
 
     struct os_mbuf *om = os_msys_get_pkthdr(sizeof(payload), 0);
@@ -236,7 +236,7 @@ static void collector_send_telemetry(void *arg)
             continue;
         }
 
-        ESP_LOGI(TAG, "Sending packet over BLE.");
+        //ESP_LOGI(TAG, "Sending packet over BLE.");
         collector_ble_notify(&packet);
     }
 }
