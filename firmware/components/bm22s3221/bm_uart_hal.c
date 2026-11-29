@@ -22,6 +22,7 @@ const uart_port_t uart_num = UART_NUM_2;
 
 static const char *TAG = "sensor_uart";
 
+// Calculate the two's-complement checksum used by BM sensor frames.
 static uint8_t bm_checksum(const uint8_t *data, size_t size){
 
     uint8_t sum = 0;
@@ -33,6 +34,7 @@ static uint8_t bm_checksum(const uint8_t *data, size_t size){
     return (uint8_t)(~sum + 1);
 }
 
+// Initialize the UART driver and configure the BM sensor serial interface.
 esp_err_t bm_uart_init(){
 
     // Install UART driver using an event queue here
@@ -55,10 +57,7 @@ esp_err_t bm_uart_init(){
     return ESP_OK;
 }
 
-int bm_reset_sensor(){
-    return 0;
-}
-
+// Send a complete instruction and wait for the UART transmission to finish.
 esp_err_t bm_send_query(const uint8_t *instruction_arr, size_t size){
 
     int written = uart_write_bytes(
@@ -79,6 +78,7 @@ esp_err_t bm_send_query(const uint8_t *instruction_arr, size_t size){
     return ESP_OK;
 }
 
+// Request and print the sensor's factory information.
 esp_err_t bm_print_factory_info(){
 
     const uint8_t instruction[] = {0xAD, 0x00, 0x00, 0x53};
@@ -123,14 +123,43 @@ esp_err_t bm_print_factory_info(){
     return ESP_OK;
 }
 
-int bm_calibrate(){
-    return 0;
+// Reset the BM sensor and validate the reset response.
+esp_err_t bm_reset_sensor(){
+
+    const uint8_t instruction[] = {0xAF, 0x00, 0x00, 0x51};
+    uint8_t data[8];
+
+    // Send instruction over UART
+    esp_err_t error = bm_send_query(instruction, sizeof(instruction));
+    if(error != ESP_OK){
+        return error;
+    }
+
+    // Read reset response from UART
+    int length = uart_read_bytes(
+        uart_num,
+        data,
+        sizeof(data),
+        pdMS_TO_TICKS(100)
+    );
+    if(length < 0 || length != sizeof(data)){
+        return ESP_ERR_TIMEOUT;
+    }
+
+    if (data[0] != 0xAA || data[1] != 0x08 || data[2] != 0x21 ||
+        data[3] != 0x01 || data[4] != 0xAF || data[5] != 0x00 ||
+        data[6] != 0x00) {
+        return ESP_ERR_INVALID_RESPONSE;
+    }
+
+    if (bm_checksum(data, sizeof(data) - 1) != data[sizeof(data) - 1]) {
+        return ESP_ERR_INVALID_CRC;
+    }
+
+    return ESP_OK;
 }
 
-int bm_device_reset(){
-    return 0;
-}
-
+// Read and validate the raw response for the full status/data frame.
 static esp_err_t bm_read_status_frame_bytes(uint8_t *data){
 
     if (data == NULL) {
@@ -171,7 +200,7 @@ static esp_err_t bm_read_status_frame_bytes(uint8_t *data){
     return ESP_OK;
 }
 
-// UNUSED: Get the sensor's serial interface status. This starts disabled.
+// Request the sensor's serial interface status.
 esp_err_t bm_get_serial_status(uint8_t *status){
 
     if (status == NULL) {
@@ -214,6 +243,7 @@ esp_err_t bm_get_serial_status(uint8_t *status){
     return ESP_OK;
 }
 
+// Request one full status/data frame and populate the sensor readings and status.
 esp_err_t bm_read_status_frame(bm_readings_t *readings, bm_status_t *status){
 
     if (readings == NULL || status == NULL) {
@@ -248,6 +278,7 @@ esp_err_t bm_read_status_frame(bm_readings_t *readings, bm_status_t *status){
     return ESP_OK;
 }
 
+// Request the full status/data frame when only the device status is needed.
 esp_err_t bm_get_device_status(bm_status_t *status){
 
     if (status == NULL) {
