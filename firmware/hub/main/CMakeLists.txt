@@ -1,5 +1,7 @@
 idf_component_register(
-    SRCS "hub_main.c"
+    SRCS
+        "hub_main.c"
+        "hub_ble.c"
     INCLUDE_DIRS "."
-    REQUIRES common
+    REQUIRES common ble_services
 )
