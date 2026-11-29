@@ -1,3 +1,8 @@
+/**
+ * @file hub_main.c
+ * @brief Central hub application startup.
+ */
+
 #include "scesm_bringup.h"
 #include "hub_ble.h"
 

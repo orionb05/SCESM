@@ -1,3 +1,8 @@
+/**
+ * @file collector_main.c
+ * @brief Collector application startup and task coordination.
+ */
+
 #include "scesm_bringup.h"
 #include "collector_ble.h"
 #include "sensors.h"

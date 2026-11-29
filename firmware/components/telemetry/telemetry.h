@@ -1,3 +1,8 @@
+/**
+ * @file telemetry.h
+ * @brief Shared sensor packet and payload definitions.
+ */
+
 #ifndef TELEMETRY_H
 #define TELEMETRY_H
 

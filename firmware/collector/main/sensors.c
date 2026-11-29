@@ -1,3 +1,8 @@
+/**
+ * @file sensors.c
+ * @brief Collector sensor initialization, tasks, and reading functions.
+ */
+
 #include "esp_err.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/projdefs.h"
