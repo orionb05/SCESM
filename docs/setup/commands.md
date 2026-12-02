@@ -28,12 +28,6 @@ Linux/macOS:
 . $IDF_PATH/export.sh
 ```
 
-If the local installation is currently at `esp/xit/` in this repository, activate it from the repository root with:
-
-```bash
-source esp/xit/export.sh
-```
-
 Windows:
 
 Use the ESP-IDF PowerShell/Command Prompt or the terminal provided by the ESP-IDF VS Code extension.
@@ -64,6 +58,11 @@ Linux examples:
 idf.py -p /dev/ttyACM0 flash
 idf.py -p /dev/ttyACM0 monitor
 idf.py -p /dev/ttyACM0 flash monitor
+```
+
+Identify devices:
+```bash
+ls -l /dev/serial/by-id/
 ```
 
 Windows example:
